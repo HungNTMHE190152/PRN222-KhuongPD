@@ -1,0 +1,180 @@
+﻿@* ============================================================
+   _Header.cshtml — EduNex LMS
+   Sticky top header: Logo, Search, Notifications, Messages, Avatar
+   ============================================================ *@
+
+<header class="app-header" id="appHeader" role="banner">
+    <div class="header-inner">
+
+        @* ── Left: Toggle + Logo ─────────────────────────────────── *@
+        <div class="header-left">
+            @* Sidebar toggle button *@
+            <button class="sidebar-toggle-btn"
+                    id="sidebarToggleBtn"
+                    aria-label="Toggle sidebar"
+                    aria-expanded="true"
+                    aria-controls="appSidebar"
+                    type="button">
+                <i class="bi bi-list"></i>
+            </button>
+
+            @* Brand logo (mobile only — desktop logo lives in sidebar) *@
+            <a href="/" class="header-brand d-lg-none" aria-label="EduNex Home">
+                <span class="brand-icon"><i class="bi bi-mortarboard-fill"></i></span>
+                <span class="brand-name">EduNex</span>
+            </a>
+        </div>
+
+        @* ── Center: Search ──────────────────────────────────────── *@
+        <div class="header-center">
+            <div class="header-search" role="search">
+                <label for="globalSearch" class="visually-hidden">Tìm kiếm</label>
+                <i class="bi bi-search search-icon" aria-hidden="true"></i>
+                <input type="search"
+                       id="globalSearch"
+                       class="search-input"
+                       placeholder="Tìm kiếm khoá học, bài học, học viên…"
+                       autocomplete="off"
+                       aria-label="Tìm kiếm toàn hệ thống" />
+                <kbd class="search-kbd d-none d-md-flex">Ctrl K</kbd>
+            </div>
+        </div>
+
+        @* ── Right: Actions + Avatar ─────────────────────────────── *@
+        <div class="header-right">
+
+            @* Notification bell *@
+            <div class="header-action-group">
+                <button class="header-icon-btn"
+                        id="notificationBtn"
+                        aria-label="Thông báo (3 chưa đọc)"
+                        aria-haspopup="true"
+                        aria-expanded="false"
+                        type="button">
+                    <i class="bi bi-bell"></i>
+                    <span class="badge-dot badge-danger" aria-hidden="true">3</span>
+                </button>
+
+                @* Notification dropdown panel *@
+                <div class="header-dropdown notification-panel" id="notificationPanel" role="dialog" aria-label="Thông báo">
+                    <div class="dropdown-header">
+                        <span class="dropdown-title">Thông báo</span>
+                        <button class="btn-link-sm mark-all-read" type="button">Đánh dấu tất cả đã đọc</button>
+                    </div>
+                    <ul class="notification-list" role="list">
+                        <li class="notification-item unread" role="listitem">
+                            <span class="notif-icon bg-primary-soft"><i class="bi bi-journal-text text-primary"></i></span>
+                            <div class="notif-content">
+                                <p class="notif-text">Bài kiểm tra <strong>Toán cao cấp</strong> sắp đến hạn.</p>
+                                <time class="notif-time">5 phút trước</time>
+                            </div>
+                        </li>
+                        <li class="notification-item unread" role="listitem">
+                            <span class="notif-icon bg-success-soft"><i class="bi bi-patch-check text-success"></i></span>
+                            <div class="notif-content">
+                                <p class="notif-text">Học viên <strong>Nguyễn Văn A</strong> hoàn thành chứng chỉ.</p>
+                                <time class="notif-time">1 giờ trước</time>
+                            </div>
+                        </li>
+                        <li class="notification-item unread" role="listitem">
+                            <span class="notif-icon bg-warning-soft"><i class="bi bi-exclamation-triangle text-warning"></i></span>
+                            <div class="notif-content">
+                                <p class="notif-text">Hệ thống sẽ bảo trì vào <strong>23:00 hôm nay</strong>.</p>
+                                <time class="notif-time">2 giờ trước</time>
+                            </div>
+                        </li>
+                        <li class="notification-item" role="listitem">
+                            <span class="notif-icon bg-info-soft"><i class="bi bi-chat-dots text-info"></i></span>
+                            <div class="notif-content">
+                                <p class="notif-text"><strong>Trần Thị B</strong> đã gửi tin nhắn mới.</p>
+                                <time class="notif-time">Hôm qua</time>
+                            </div>
+                        </li>
+                    </ul>
+                    <div class="dropdown-footer">
+                        <a href="/notifications" class="btn-link-sm">Xem tất cả thông báo →</a>
+                    </div>
+                </div>
+            </div>
+
+            @* Messages *@
+            <button class="header-icon-btn"
+                    aria-label="Tin nhắn (2 chưa đọc)"
+                    type="button">
+                <i class="bi bi-chat-square-dots"></i>
+                <span class="badge-dot badge-success" aria-hidden="true">2</span>
+            </button>
+
+            @* Dark mode toggle *@
+            <button class="header-icon-btn dark-mode-btn"
+                    id="darkModeToggle"
+                    aria-label="Chuyển chế độ tối"
+                    title="Chế độ tối"
+                    type="button">
+                <i class="bi bi-moon-stars" id="darkModeIcon"></i>
+            </button>
+
+            @* ── User Avatar + Profile Dropdown ─────────────────── *@
+            <div class="header-action-group">
+                <button class="user-avatar-btn"
+                        id="profileMenuBtn"
+                        aria-label="Menu tài khoản"
+                        aria-haspopup="true"
+                        aria-expanded="false"
+                        type="button">
+                    <img src="https://ui-avatars.com/api/?name=Admin+EduNex&background=2563EB&color=fff&size=64"
+                         alt="Ảnh đại diện Admin"
+                         class="user-avatar"
+                         width="36" height="36" />
+                    <span class="user-info d-none d-xl-flex">
+                        <span class="user-name">Admin EduNex</span>
+                        <span class="user-role">Super Admin</span>
+                    </span>
+                    <i class="bi bi-chevron-down chevron-icon d-none d-xl-block" aria-hidden="true"></i>
+                </button>
+
+                @* Profile dropdown *@
+                <div class="header-dropdown profile-dropdown" id="profilePanel" role="menu" aria-label="Tài khoản">
+                    <div class="profile-header">
+                        <img src="https://ui-avatars.com/api/?name=Admin+EduNex&background=2563EB&color=fff&size=64"
+                             alt=""
+                             class="profile-avatar"
+                             width="48" height="48"
+                             aria-hidden="true" />
+                        <div>
+                            <div class="profile-name">Admin EduNex</div>
+                            <div class="profile-email">admin@edunex.vn</div>
+                        </div>
+                    </div>
+                    <ul class="dropdown-menu-list" role="none">
+                        <li role="none">
+                            <a href="/profile" class="dropdown-menu-item" role="menuitem">
+                                <i class="bi bi-person-circle" aria-hidden="true"></i> Hồ sơ cá nhân
+                            </a>
+                        </li>
+                        <li role="none">
+                            <a href="/settings" class="dropdown-menu-item" role="menuitem">
+                                <i class="bi bi-gear" aria-hidden="true"></i> Cài đặt
+                            </a>
+                        </li>
+                        <li role="none">
+                            <a href="/help" class="dropdown-menu-item" role="menuitem">
+                                <i class="bi bi-question-circle" aria-hidden="true"></i> Trợ giúp
+                            </a>
+                        </li>
+                        <li class="dropdown-divider" role="separator"></li>
+                        <li role="none">
+                            <a href="/logout"
+                               class="dropdown-menu-item text-danger"
+                               role="menuitem"
+                               onclick="return confirm('Bạn có muốn đăng xuất?')">
+                                <i class="bi bi-box-arrow-right" aria-hidden="true"></i> Đăng xuất
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</header>

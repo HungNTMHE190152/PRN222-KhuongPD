@@ -1,0 +1,191 @@
+﻿@* ============================================================
+   _Sidebar.cshtml — EduNex LMS
+   Collapsible left navigation sidebar with active menu state
+   ============================================================ *@
+
+@{
+    /* Lấy controller & action hiện tại để highlight active menu */
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
+
+    /* Helper: trả về class "active" nếu controller khớp */
+    string IsActive(string controller) =>
+        currentController.Equals(controller, StringComparison.OrdinalIgnoreCase) ? "active" : "";
+
+    /* Menu items definition */
+    var menuItems = new[]
+    {
+        new { Icon = "bi-speedometer2",   Label = "Dashboard",    Controller = "Dashboard",   Url = "/",               Badge = "" },
+        new { Icon = "bi-book",           Label = "Khoá học",     Controller = "Course",      Url = "/courses",        Badge = "12" },
+        new { Icon = "bi-journal-text",   Label = "Bài học",      Controller = "Lesson",      Url = "/lessons",        Badge = "" },
+        new { Icon = "bi-clipboard-check",Label = "Bài tập",      Controller = "Assignment",  Url = "/assignments",    Badge = "5" },
+        new { Icon = "bi-patch-question", Label = "Quiz",         Controller = "Quiz",        Url = "/quizzes",        Badge = "" },
+        new { Icon = "bi-people",         Label = "Học viên",     Controller = "Student",     Url = "/students",       Badge = "" },
+        new { Icon = "bi-person-badge",   Label = "Giảng viên",   Controller = "Instructor",  Url = "/instructors",    Badge = "" },
+        new { Icon = "bi-award",          Label = "Chứng chỉ",    Controller = "Certificate", Url = "/certificates",   Badge = "" },
+        new { Icon = "bi-calendar3",      Label = "Lịch học",     Controller = "Calendar",    Url = "/calendar",       Badge = "" },
+        new { Icon = "bi-bar-chart-line", Label = "Báo cáo",      Controller = "Report",      Url = "/reports",        Badge = "" },
+        new { Icon = "bi-gear",           Label = "Cài đặt",      Controller = "Settings",    Url = "/settings",       Badge = "" },
+    };
+}
+
+<nav class="app-sidebar" id="appSidebar" role="navigation" aria-label="Menu chính">
+
+    @* ── Brand / Logo ─────────────────────────────────────────── *@
+    <div class="sidebar-brand">
+        <a href="/" class="brand-link" aria-label="EduNex - Trang chủ">
+            <span class="brand-icon-wrap" aria-hidden="true">
+                <i class="bi bi-mortarboard-fill"></i>
+            </span>
+            <span class="brand-text">
+                <span class="brand-name">EduNex</span>
+                <span class="brand-tagline">LMS Platform</span>
+            </span>
+        </a>
+        @* Close button (mobile only) *@
+        <button class="sidebar-close-btn d-lg-none"
+                id="sidebarCloseBtn"
+                aria-label="Đóng menu"
+                type="button">
+            <i class="bi bi-x-lg"></i>
+        </button>
+    </div>
+
+    @* ── Scrollable Menu Area ──────────────────────────────────── *@
+    <div class="sidebar-body" role="list">
+
+        @* ── Section: Tổng quan ───────────────────────────────── *@
+        <div class="sidebar-section">
+            <span class="sidebar-section-label">Tổng quan</span>
+            @* Dashboard *@
+            <a href="/"
+               class="sidebar-item @IsActive("Dashboard")"
+               aria-current="@(IsActive("Dashboard") == "active" ? "page" : null)"
+               role="listitem">
+                <span class="sidebar-icon" aria-hidden="true"><i class="bi bi-speedometer2"></i></span>
+                <span class="sidebar-label">Dashboard</span>
+            </a>
+        </div>
+
+        @* ── Section: Học tập ─────────────────────────────────── *@
+        <div class="sidebar-section">
+            <span class="sidebar-section-label">Học tập</span>
+            <a href="/courses"
+               class="sidebar-item @IsActive("Course")"
+               aria-current="@(IsActive("Course") == "active" ? "page" : null)"
+               role="listitem">
+                <span class="sidebar-icon" aria-hidden="true"><i class="bi bi-book"></i></span>
+                <span class="sidebar-label">Khoá học</span>
+                <span class="sidebar-badge">12</span>
+            </a>
+            <a href="/lessons"
+               class="sidebar-item @IsActive("Lesson")"
+               aria-current="@(IsActive("Lesson") == "active" ? "page" : null)"
+               role="listitem">
+                <span class="sidebar-icon" aria-hidden="true"><i class="bi bi-journal-text"></i></span>
+                <span class="sidebar-label">Bài học</span>
+            </a>
+            <a href="/assignments"
+               class="sidebar-item @IsActive("Assignment")"
+               aria-current="@(IsActive("Assignment") == "active" ? "page" : null)"
+               role="listitem">
+                <span class="sidebar-icon" aria-hidden="true"><i class="bi bi-clipboard-check"></i></span>
+                <span class="sidebar-label">Bài tập</span>
+                <span class="sidebar-badge sidebar-badge--warning">5</span>
+            </a>
+            <a href="/quizzes"
+               class="sidebar-item @IsActive("Quiz")"
+               aria-current="@(IsActive("Quiz") == "active" ? "page" : null)"
+               role="listitem">
+                <span class="sidebar-icon" aria-hidden="true"><i class="bi bi-patch-question"></i></span>
+                <span class="sidebar-label">Quiz</span>
+            </a>
+        </div>
+
+        @* ── Section: Người dùng ──────────────────────────────── *@
+        <div class="sidebar-section">
+            <span class="sidebar-section-label">Người dùng</span>
+            <a href="/students"
+               class="sidebar-item @IsActive("Student")"
+               aria-current="@(IsActive("Student") == "active" ? "page" : null)"
+               role="listitem">
+                <span class="sidebar-icon" aria-hidden="true"><i class="bi bi-people"></i></span>
+                <span class="sidebar-label">Học viên</span>
+            </a>
+            <a href="/instructors"
+               class="sidebar-item @IsActive("Instructor")"
+               aria-current="@(IsActive("Instructor") == "active" ? "page" : null)"
+               role="listitem">
+                <span class="sidebar-icon" aria-hidden="true"><i class="bi bi-person-badge"></i></span>
+                <span class="sidebar-label">Giảng viên</span>
+            </a>
+        </div>
+
+        @* ── Section: Quản lý ─────────────────────────────────── *@
+        <div class="sidebar-section">
+            <span class="sidebar-section-label">Quản lý</span>
+            <a href="/certificates"
+               class="sidebar-item @IsActive("Certificate")"
+               aria-current="@(IsActive("Certificate") == "active" ? "page" : null)"
+               role="listitem">
+                <span class="sidebar-icon" aria-hidden="true"><i class="bi bi-award"></i></span>
+                <span class="sidebar-label">Chứng chỉ</span>
+            </a>
+            <a href="/calendar"
+               class="sidebar-item @IsActive("Calendar")"
+               aria-current="@(IsActive("Calendar") == "active" ? "page" : null)"
+               role="listitem">
+                <span class="sidebar-icon" aria-hidden="true"><i class="bi bi-calendar3"></i></span>
+                <span class="sidebar-label">Lịch học</span>
+            </a>
+            <a href="/reports"
+               class="sidebar-item @IsActive("Report")"
+               aria-current="@(IsActive("Report") == "active" ? "page" : null)"
+               role="listitem">
+                <span class="sidebar-icon" aria-hidden="true"><i class="bi bi-bar-chart-line"></i></span>
+                <span class="sidebar-label">Báo cáo</span>
+            </a>
+        </div>
+
+        @* ── Section: Hệ thống ────────────────────────────────── *@
+        <div class="sidebar-section">
+            <span class="sidebar-section-label">Hệ thống</span>
+            <a href="/settings"
+               class="sidebar-item @IsActive("Settings")"
+               aria-current="@(IsActive("Settings") == "active" ? "page" : null)"
+               role="listitem">
+                <span class="sidebar-icon" aria-hidden="true"><i class="bi bi-gear"></i></span>
+                <span class="sidebar-label">Cài đặt</span>
+            </a>
+            <a href="/logout"
+               class="sidebar-item sidebar-item--danger"
+               role="listitem"
+               onclick="return confirm('Bạn có muốn đăng xuất?')">
+                <span class="sidebar-icon" aria-hidden="true"><i class="bi bi-box-arrow-right"></i></span>
+                <span class="sidebar-label">Đăng xuất</span>
+            </a>
+        </div>
+
+    </div><!-- /.sidebar-body -->
+    @* ── Sidebar Footer: User mini card ───────────────────────── *@
+    <div class="sidebar-footer">
+        <div class="sidebar-user">
+            <img src="https://ui-avatars.com/api/?name=Admin+EduNex&background=2563EB&color=fff&size=64"
+                 alt=""
+                 class="sidebar-user-avatar"
+                 width="32" height="32"
+                 aria-hidden="true" />
+            <div class="sidebar-user-info">
+                <span class="sidebar-user-name">Admin EduNex</span>
+                <span class="sidebar-user-role">Super Admin</span>
+            </div>
+            <a href="/settings" class="sidebar-user-settings" aria-label="Cài đặt tài khoản">
+                <i class="bi bi-sliders" aria-hidden="true"></i>
+            </a>
+        </div>
+    </div>
+
+</nav>
+
+@* Overlay backdrop (mobile) *@
+<div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
